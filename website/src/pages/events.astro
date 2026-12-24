@@ -13,6 +13,8 @@ const upcomingEvents = [
     description:
       'Join us as Theopolis looks ahead to its second year of supporting Catholic artists and bringing their work to the public square — a festive evening of art, music, lively conversation, and good company with artists, patrons, and friends from across our community. The evening features a keynote address by our Co-Founder on the role of the arts in shaping culture, with an exclusive first look at our plans for 2027, and a Beauty Interlude pairing Adele Pierce’s icon of St. Agnes of Rome with live choral music, the fine art print available through our silent auction. Passed canapés and New Year’s festivities included; dress is formal, with a cash bar.',
     poster: '/images/events/new-years-party-poster.jpg',
+    href: 'https://www.zeffy.com/en-CA/ticketing/theopolis-presents-new-years-at-the-old-mill',
+    hrefLabel: 'Get Tickets',
   },
 ];
 
@@ -177,7 +179,7 @@ const pastEvents = [
             <p class="up-loc">{e.location}{e.cost ? ` · ${e.cost}` : ''}</p>
             <p class="up-desc">{e.description}</p>
             {e.href && (
-              <a href={e.href} class="link-arrow up-cta">{e.hrefLabel ?? 'Learn more'} <span>&rarr;</span></a>
+              <a href={e.href} class="link-arrow up-cta" {...(e.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{e.hrefLabel ?? 'Learn more'} <span>&rarr;</span></a>
             )}
           </div>
         </article>
