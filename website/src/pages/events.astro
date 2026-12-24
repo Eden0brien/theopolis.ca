@@ -1,30 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const GAUDI_HREF = '/gaudi-lecture';
-
 // 2 — Upcoming events (chronological).
-const upcomingEvents = [
-  {
-    date: 'August 28–30, 2026',
-    title: 'Artists’ Retreat & Mass for Artists on August 30th',
-    location: 'Martyrs’ Shrine, 16163 Highway 12 West, Midland, Ontario',
-    description:
-      'A weekend retreat for artists — a time of prayer, rest, fraternity, and vocational renewal for those seeking to deepen the relationship between their creative work, spiritual life, and mission. All are welcome to join the public Mass for Artists on Sunday, August 30 at 9 AM in the Shrine Church.',
-    poster: '/images/events/retreat-mass-poster.jpg',
-  },
-  {
-    date: 'October 24, 2026',
-    title: 'The Inaugural Gaudí Lecture',
-    subtitle: 'Featuring Jonathan Pageau',
-    location: 'Northrop Frye Hall, University of Toronto',
-    description:
-      'Our inaugural Annual Lecture — a public defence of the Christian imagination and its role in shaping culture, delivered by renowned liturgical artist and writer Jonathan Pageau, followed by an audience Q&A and reception.',
-    href: '/gaudi-lecture',
-    hrefLabel: 'Learn more',
-    poster: '/images/events/gaudi-lecture-poster.jpg',
-  },
-];
+const upcomingEvents = [];
 
 // 1 — Our programs (the recurring shape of Theopolis events)
 const programs = [
@@ -48,6 +26,25 @@ const programs = [
 
 // 3 — Past events (details read from the printed posters)
 const pastEvents = [
+  {
+    title: 'The Inaugural Gaudí Lecture',
+    subtitle: 'Featuring Jonathan Pageau',
+    date: 'October 24, 2026',
+    location: 'Northrop Frye Hall, University of Toronto',
+    description:
+      'Our inaugural Annual Lecture — a public defence of the Christian imagination and its role in shaping culture, delivered by renowned liturgical artist and writer Jonathan Pageau, followed by an audience Q&A and reception.',
+    poster: '/images/events/gaudi-lecture-poster.jpg',
+    href: '/gaudi-lecture',
+    hrefLabel: 'Learn more',
+  },
+  {
+    title: 'Artists’ Retreat & Mass for Artists',
+    date: 'August 28–30, 2026',
+    location: 'Martyrs’ Shrine, 16163 Highway 12 West, Midland, Ontario',
+    description:
+      'A weekend retreat for artists — a time of prayer, rest, fraternity, and vocational renewal for those seeking to deepen the relationship between their creative work, spiritual life, and mission. The public Mass for Artists was held on Sunday, August 30 at 9 AM in the Shrine Church.',
+    poster: '/images/events/retreat-mass-poster.jpg',
+  },
   {
     title: 'Your Artistic Vocation as Builder of the Common Good',
     subtitle: 'A workshop on Catholic Social Teaching & the artistic vocation, with Brendan Steven',
