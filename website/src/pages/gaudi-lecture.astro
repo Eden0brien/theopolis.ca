@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const SPONSORSHIP_PDF = '/documents/gaudi-lecture-sponsorship-package.pdf';
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' +
   encodeURIComponent("Northrop Frye Hall, 73 Queen's Park Crescent East, Toronto, ON");
 const YOUTUBE_ID = 'S2WliwlXfGc';
@@ -34,13 +33,14 @@ const sponsors = [
       <p class="gl-hero-kicker gl-hero-kicker--sub">The Inaugural Gaudí Lecture &middot; 2026</p>
       <h1 class="gl-hero-title">The Christian Imagination and the Question of Autonomous Art</h1>
       <p class="gl-hero-name">Featuring Jonathan Pageau</p>
+      <a href="#watch" class="gl-hero-cue">View the Lecture <span aria-hidden="true">&darr;</span></a>
     </div>
     <p class="gl-hero-credit">Sagrada Família, Barcelona &mdash; photo by Karolina Grabowska.</p>
   </section>
 
   <div class="gl-dark">
   <!-- Lecture video — front and center, right below the hero -->
-  <section class="gl-video-section">
+  <section id="watch" class="gl-video-section">
     <div class="mx-auto max-w-5xl px-6">
       <p class="label section-kicker gl-video-kicker">Watch the Lecture</p>
       <div class="gl-video-frame">
@@ -181,15 +181,9 @@ const sponsors = [
   </section>
   </div>
 
-  <!-- CTA — stays in the same cream band as the sponsors above -->
+  <!-- Back to events — stays in the same cream band as the sponsors above -->
   <section class="gl-sponsors-band mx-auto max-w-3xl px-6 pt-6 pb-16 lg:pt-10 lg:pb-20 text-center">
-    <p class="gl-cta-text">
-      Interested in sponsoring or supporting the inaugural lecture?
-    </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a href={SPONSORSHIP_PDF} target="_blank" rel="noopener" class="btn btn-primary">Support the lecture</a>
-      <a href="/events" class="btn btn-ghost">Back to events</a>
-    </div>
+    <a href="/events" class="btn btn-ghost">Back to events</a>
   </section>
 </BaseLayout>
 
@@ -259,6 +253,25 @@ const sponsors = [
     font-size: 1.4rem;
     color: var(--thp-marigold);
   }
+  .gl-hero-cue {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.76rem;
+    color: #f9f4e9;
+    text-decoration: none;
+    border: 1px solid rgba(249, 244, 233, 0.5);
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .gl-hero-cue:hover { background: rgba(249, 244, 233, 0.12); border-color: #f9f4e9; }
+  .gl-hero-cue span { transition: transform 0.2s ease; }
+  .gl-hero-cue:hover span { transform: translateY(3px); }
   .gl-hero-credit {
     position: absolute;
     right: clamp(1rem, 4vw, 2.5rem);
@@ -281,7 +294,6 @@ const sponsors = [
   .gl-dark .rule { background: rgba(249, 244, 233, 0.18); }
   .gl-dark .gl-prose p { color: rgba(249, 244, 233, 0.82); }
   .gl-dark .gl-prose strong { color: #f9f4e9 !important; }
-  .gl-dark .gl-cta-text { color: #f9f4e9; }
   .gl-dark .btn-ghost {
     border-color: rgba(249, 244, 233, 0.4);
     color: #f9f4e9;
@@ -398,16 +410,6 @@ const sponsors = [
       float: right;
       margin: 0.25rem 0 1.25rem 2rem;
     }
-  }
-
-  .gl-cta-text {
-    max-width: 46ch;
-    margin: 0 auto;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.25rem;
-    line-height: 1.5;
-    color: var(--thp-foreground);
   }
 
   /* Sponsors band — a light, full-bleed pause between two dark sections, echoing
