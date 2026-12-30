@@ -1,0 +1,230 @@
+---
+// Site-wide pop-up for New Year's at the Old Mill. Shows once per browser
+// session and stops on its own once the event has passed.
+const TICKETS_URL = 'https://www.zeffy.com/en-CA/ticketing/theopolis-presents-new-years-at-the-old-mill';
+
+// A few single stars, hand-placed toward the edges: image, left %, top %, size (rem), delay (s).
+const sparkles = [
+  ['star', 9, 11, 2.4, 0], ['burst', 88, 17, 1.8, 2.1], ['burst', 17, 31, 1, 3.4],
+  ['star', 93, 45, 1.2, 1.2], ['burst', 6, 58, 1.6, 4.2], ['star', 85, 71, 2.2, 3],
+  ['burst', 13, 85, 1.3, 1.7], ['star', 72, 93, 1.1, 0.6], ['burst', 72, 6, 0.9, 4.8],
+  // white ones, for a lighter twinkle
+  ['burst', 21, 7, 1.1, 1, true], ['star', 80, 29, 0.9, 3.6, true], ['burst', 9, 44, 0.8, 2.4, true],
+  ['star', 92, 60, 1.2, 0.3, true], ['burst', 7, 73, 1, 5.1, true], ['star', 24, 94, 0.9, 2.9, true],
+  ['burst', 89, 87, 1.4, 4.5, true],
+].map(([name, x, y, w, delay, white]) => ({ name, x, y, w, delay, white }));
+---
+<div id="ny-promo" class="ny-promo" role="dialog" aria-label="New Year’s at the Old Mill, January 30, 2027" hidden>
+  <div class="ny-tint" data-ny-dismiss></div>
+  <div class="ny-stars" aria-hidden="true">
+    {sparkles.map(({ name, x, y, w, delay, white }) => (
+      <img
+        class:list={['ny-star', { 'is-white': white }]}
+        src={`/images/events/sparkles/${name}.png`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style={`left:${x}%;top:${y}%;width:${w}rem;animation-delay:-${delay}s`}
+      />
+    ))}
+  </div>
+  <button type="button" class="ny-close" data-ny-dismiss aria-label="Close">&times;</button>
+  <div class="ny-card">
+    <div class="ny-head">
+      <p class="ny-title">New Year’s Party</p>
+      <p class="ny-when">Saturday, January 30 · The Old Mill</p>
+    </div>
+    <img
+      class="ny-poster"
+      src="/images/events/new-years-party-square.jpg"
+      alt="A couple in evening dress dancing at a festive dinner."
+      width="820"
+      height="820"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="ny-foot">
+      <p class="ny-highlight">Live Music &amp; Silent Auction</p>
+      <p class="ny-price">
+        <span class="ny-kicker" data-ny-kicker>Early Bird</span>
+        <span class="ny-amount" data-ny-amount>$60 through January 10</span>
+      </p>
+      <a href={TICKETS_URL} target="_blank" rel="noopener" class="btn ny-btn">Get Tickets</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ny-promo {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    pointer-events: none;
+  }
+  .ny-promo[hidden] { display: none; }
+  .ny-tint {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 7, 6, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: auto;
+  }
+  .ny-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .ny-star {
+    position: absolute;
+    height: auto;
+    translate: -50% -50%;
+    animation: ny-twinkle 6s ease-in-out infinite;
+  }
+  .ny-star.is-white {
+    filter: brightness(0) invert(1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.85));
+    animation-duration: 4.5s;
+  }
+  @keyframes ny-twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.85; transform: scale(1); }
+  }
+
+  .ny-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #e3cfa3;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: auto;
+  }
+  .ny-promo.is-open .ny-stars,
+  .ny-promo.is-open .ny-tint,
+  .ny-promo.is-open .ny-card { opacity: 1; }
+  .ny-promo.is-open .ny-card { transform: none; }
+
+  .ny-title {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 7vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ny-when,
+  .ny-kicker,
+  .ny-btn {
+    font-family: var(--font-body);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .ny-when {
+    margin-top: 0.7rem;
+    font-size: clamp(0.62rem, 2.9vw, 0.75rem);
+    letter-spacing: 0.2em;
+  }
+  /* Sized by height as well as width, so everything fits a phone screen. */
+  .ny-poster {
+    display: block;
+    width: min(21rem, 100vw - 4rem, 100svh - 23rem);
+    height: auto;
+    margin-top: 1.5rem;
+    outline: 1px solid rgba(227, 207, 163, 0.55);
+    outline-offset: 7px;
+  }
+  .ny-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.75rem;
+  }
+  .ny-highlight {
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 4.6vw, 1.2rem);
+  }
+  .ny-price {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.5em;
+    margin-top: 0.6rem;
+  }
+  .ny-kicker,
+  .ny-amount {
+    font-family: var(--font-body);
+    font-size: clamp(0.62rem, 2.9vw, 0.75rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .ny-kicker::after { content: ' ·'; }
+  .ny-btn {
+    margin-top: 1.25rem;
+    border-radius: 0;
+    background: #9e101c;
+    color: #f9f4e9;
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    padding-inline: 2.25rem;
+  }
+
+  .ny-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    pointer-events: auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: #e3cfa3;
+    font-size: 1.9rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ny-tint, .ny-card, .ny-stars { transition: none; }
+    .ny-star { animation: none; opacity: 0.5; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('ny-promo');
+  const KEY = 'nyPromoDismissed';
+  const now = Date.now();
+  if (root && now < Date.parse('2027-01-31T00:00:00-05:00') && sessionStorage.getItem(KEY) !== '1') {
+    if (now >= Date.parse('2027-01-11T00:00:00-05:00')) {
+      root.querySelector('[data-ny-kicker]').textContent = 'Tickets';
+      root.querySelector('[data-ny-amount]').textContent = '$70';
+    }
+
+    const close = () => {
+      root.classList.remove('is-open');
+      sessionStorage.setItem(KEY, '1');
+      setTimeout(() => { root.hidden = true; }, 350);
+    };
+    setTimeout(() => {
+      root.hidden = false;
+      requestAnimationFrame(() => root.classList.add('is-open'));
+    }, 1000);
+    root.querySelectorAll('[data-ny-dismiss]').forEach((el) => el.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && root.classList.contains('is-open')) close();
+    });
+  }
+</script>
